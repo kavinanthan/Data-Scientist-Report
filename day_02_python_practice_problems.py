@@ -1,101 +1,116 @@
 """
 Day 02 - Python Coding Practice
-Topics: Strings, Tuples, Sets, Lists, and Dictionaries
-
-Instructions:
-1. Solve each problem inside its function.
-2. Run this file to test your solutions.
-3. Replace each `pass` with your own code.
+Topic: Matrix - Row and Column Problems
+20 practice problems with solutions.
 """
 
-# -------------------------
-# STRING PROBLEMS
-# -------------------------
+matrix = [
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90],
+]
 
-# Problem 1: Reverse a string without using slicing [::-1].
-def reverse_string(text):
-    pass
+# Problem 1: Print the matrix row by row.
+print("1. Matrix:")
+for row in matrix:
+    print("   ", row)
 
+# Problem 2: Number of rows and columns.
+rows = len(matrix)
+cols = len(matrix[0])
+print("2. Rows:", rows, "| Columns:", cols)
 
-# Problem 2: Count vowels and consonants in a string.
-def count_vowels_consonants(text):
-    pass
+# Problem 3: Access a single element (row 1, column 2).
+print("3. Element [1][2]:", matrix[1][2])
 
+# Problem 4: Print each row separately.
+for i, row in enumerate(matrix):
+    print(f"4. Row {i}: {row}")
 
-# Problem 3: Check whether a string is a palindrome.
-def is_palindrome(text):
-    pass
+# Problem 5: Print each column separately.
+for j in range(cols):
+    column = [matrix[i][j] for i in range(rows)]
+    print(f"5. Column {j}: {column}")
 
+# Problem 6: Sum of each row.
+for i, row in enumerate(matrix):
+    print(f"6. Sum of row {i}: {sum(row)}")
 
-# Problem 4: Count the frequency of each character in a string.
-def character_frequency(text):
-    pass
+# Problem 7: Sum of each column.
+for j in range(cols):
+    print(f"7. Sum of column {j}: {sum(matrix[i][j] for i in range(rows))}")
 
+# Problem 8: Sum of all elements.
+total = sum(sum(row) for row in matrix)
+print("8. Total sum:", total)
 
-# Problem 5: Remove duplicate characters while keeping their first occurrence.
-def remove_duplicate_characters(text):
-    pass
+# Problem 9: Largest and smallest element.
+flat = [value for row in matrix for value in row]
+print("9. Largest:", max(flat), "| Smallest:", min(flat))
 
+# Problem 10: Main diagonal elements and their sum.
+diagonal = [matrix[i][i] for i in range(rows)]
+print("10. Main diagonal:", diagonal, "| Sum:", sum(diagonal))
 
-# -------------------------
-# TUPLE PROBLEMS
-# -------------------------
+# Problem 11: Anti-diagonal elements and their sum.
+anti = [matrix[i][cols - 1 - i] for i in range(rows)]
+print("11. Anti-diagonal:", anti, "| Sum:", sum(anti))
 
-# Problem 6: Return the largest and smallest numbers in a tuple.
-def largest_and_smallest(numbers):
-    pass
+# Problem 12: Transpose of the matrix (rows become columns).
+transpose = [[matrix[i][j] for i in range(rows)] for j in range(cols)]
+print("12. Transpose:")
+for row in transpose:
+    print("    ", row)
 
+# Problem 13: Add two matrices.
+matrix_b = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]
+added = [[matrix[i][j] + matrix_b[i][j] for j in range(cols)] for i in range(rows)]
+print("13. Matrix addition:")
+for row in added:
+    print("    ", row)
 
-# Problem 7: Return the sum of all numbers in a tuple.
-def tuple_sum(numbers):
-    pass
+# Problem 14: Multiply every element by a number (scalar multiplication).
+multiplied = [[value * 2 for value in row] for row in matrix]
+print("14. Multiplied by 2:")
+for row in multiplied:
+    print("    ", row)
 
+# Problem 15: Search for an element and print its position.
+target = 50
+found = None
+for i in range(rows):
+    for j in range(cols):
+        if matrix[i][j] == target:
+            found = (i, j)
+print("15. Position of", target, ":", found)
 
-# Problem 8: Find the second-largest distinct number in a tuple.
-def second_largest(numbers):
-    pass
+# Problem 16: Count even and odd numbers.
+even = sum(1 for value in flat if value % 2 == 0)
+odd = len(flat) - even
+print("16. Even:", even, "| Odd:", odd)
 
+# Problem 17: Row with the maximum sum.
+row_sums = [sum(row) for row in matrix]
+print("17. Row with max sum:", row_sums.index(max(row_sums)), "| Sum:", max(row_sums))
 
-# Problem 9: Count how many times a target value appears in a tuple.
-def count_value(items, target):
-    pass
+# Problem 18: Column with the minimum sum.
+col_sums = [sum(matrix[i][j] for i in range(rows)) for j in range(cols)]
+print("18. Column with min sum:", col_sums.index(min(col_sums)), "| Sum:", min(col_sums))
 
+# Problem 19: Boundary elements sum (first/last row and column).
+boundary = 0
+for i in range(rows):
+    for j in range(cols):
+        if i == 0 or i == rows - 1 or j == 0 or j == cols - 1:
+            boundary += matrix[i][j]
+print("19. Boundary sum:", boundary)
 
-# Problem 10: Convert a tuple to a list, update the item at the given index,
-# and return the updated values as a tuple.
-def update_tuple(items, index, new_value):
-    pass
-
-
-# -------------------------
-# SET PROBLEMS
-# -------------------------
-
-# Problem 11: Remove duplicates from a list using a set.
-def remove_duplicates(values):
-    pass
-
-
-# Problem 12: Return the common elements of two sets.
-def common_elements(set_a, set_b):
-    pass
-
-
-# Problem 13: Return elements that are in set_a but not in set_b.
-def only_in_first(set_a, set_b):
-    pass
-
-
-# Problem 14: Check whether set_a is a subset of set_b.
-def is_subset(set_a, set_b):
-    pass
-
-
-# Problem 15: Return the unique characters in a string as a set.
-def unique_characters(text):
-    pass
-
-
-if __name__ == "__main__":
-    print("Day 02 Python practice file is ready.")
-    print("Solve the functions above, then add your own test cases.")
+# Problem 20: Check whether the matrix is symmetric (matrix == transpose).
+print("20. Is symmetric:", matrix == transpose)
+symmetric = [[1, 2, 3], [2, 4, 5], [3, 5, 6]]
+sym_transpose = [[symmetric[i][j] for i in range(3)] for j in range(3)]
+print("    Example symmetric matrix check:", symmetric == sym_transpose)
