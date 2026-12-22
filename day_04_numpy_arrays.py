@@ -1,62 +1,62 @@
 # Day04
 import numpy as np
 
-def create_1d_array(values):
+def p1(values):
     return np.array(values)
 
-def array_shape(arr):
+def p2(arr):
     return arr.shape
 
-def array_ndim(arr):
+def p3(arr):
     return arr.ndim
 
-def array_size(arr):
+def p4(arr):
     return arr.size
 
-def access_1d_element(arr, index):
+def p5(arr, index):
     return arr[index]
 
-def slice_1d_array(arr, start, stop):
+def p6(arr, start, stop):
     return arr[start:stop]
 
-def sum_1d_array(arr):
+def p7(arr):
     return np.sum(arr)
 
-def mean_1d_array(arr):
+def p8(arr):
     return np.mean(arr)
 
-def max_min_1d_array(arr):
+def p9(arr):
     return np.max(arr), np.min(arr)
 
-def create_2d_array(rows):
+def p10(rows):
     return np.array(rows)
 
-def access_2d_element(arr, row, col):
+def p11(arr, row, col):
     return arr[row, col]
 
-def get_row(arr, row):
+def p12(arr, row):
     return arr[row]
 
-def get_column(arr, col):
+def p13(arr, col):
     return arr[:, col]
 
-def row_sums(arr):
+def p14(arr):
     return np.sum(arr, axis=1)
 
-def column_sums(arr):
+def p15(arr):
     return np.sum(arr, axis=0)
 
-def transpose_2d(arr):
+def p16(arr):
     return arr.T
 
-def reshape_array(arr, rows, cols):
+def p17(arr, rows, cols):
     return arr.reshape(rows, cols)
 
-def create_3d_array(blocks):
+def p18(blocks):
     return np.array(blocks)
 
-def access_3d_element(arr, block, row, col):
+def p19(arr, block, row, col):
     return arr[block, row, col]
 
-def sum_3d_axis(arr, axis):
+def p20(arr, axis):
     return np.sum(arr, axis=axis)
